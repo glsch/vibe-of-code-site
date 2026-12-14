@@ -19,7 +19,7 @@ The practical session echoes these themes and subjects vanilla vibe coding to a 
 to development of scholarly digital tools.
 
 ## Task
-<p class="task" markdown>Build a web application that would allow an *experienced researcher*, one who cares about the *reproducibility* and *verifiability* of digital tools as well as their *sustainability*, to discover something they are **not necessarily looking for** while *browsing* and *searching* the dataset.</p>
+<p class="task" markdown>Build a web application that would allow an *experienced researcher*, one who cares about the *reproducibility* and *verifiability* of digital tools as well as their *sustainability*, to discover something they are *not necessarily looking for* while *browsing* and *searching* the dataset.</p>
 
 ## Workflow
 
