@@ -1,23 +1,24 @@
-/* A department's home page, 1996, on white: one column for an 800 x 600 screen, Times and blue links, grooved
-   rules, a bracketed menu, tables as border="1" drew them, and grey bevelled buttons for the few controls. */
+/* A department's home page, 1996, on a green background: one column for an 800 x 600 screen, Times and blue links,
+   grooved rules, a bracketed menu, tables as border="1" drew them, and grey bevelled buttons for the few controls.
+   The greens: the page's, and lighter ones of the same hue for the blocks of code and the tables' header row. */
 :root {
-  --paper: #ffffff;
+  --paper: #a4caaa;
   --ink: #000000;
-  --muted: #505050;
+  --muted: #404040;
   --link: #0000ee;
   --visited: #551a8b;
-  --hover: #cc0000;
+  --hover: #a00000;
   --face: #c0c0c0;
   --face-light: #dfdfdf;
   --hilite: #ffffff;
   --shade: #808080;
   --dark: #404040;
   --rule-light: #d4d4d4;
-  --th: #d8d8d8;
-  --well: #f4f4f4;
+  --th: #c4ddc8;
+  --well: #dbeadd;
   --led: #000000;
   --led-ink: #ffffff;
-  --code-comment: #707070;
+  --code-comment: #5a5a5a;
   --code-string: #800000;
   --code-keyword: #000080;
   --serif: "Times New Roman", Times, "Liberation Serif", serif;
