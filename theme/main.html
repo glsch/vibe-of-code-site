@@ -1,0 +1,53 @@
+<!doctype html>
+{#- Every page: the masthead with the logo, the bracketed menu, the page, and the footer. Its texts are in mkdocs.yml. #}
+{%- set labels = config.extra.labels %}
+<html lang="{{ config.theme.locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ config.site_description|e }}">
+<title>{% if page and page.title and not page.is_homepage %}{{ page.title|striptags|e }}: {% endif %}{{ config.site_name|e }}</title>
+{%- if page and page.canonical_url %}
+<link rel="canonical" href="{{ page.canonical_url }}">
+{%- endif %}
+<link rel="icon" href="{{ 'logo/favicon.svg'|url }}" type="image/svg+xml">
+<link rel="icon" href="{{ 'logo/favicon-32.png'|url }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ 'logo/apple-touch-icon.png'|url }}">
+<link rel="stylesheet" href="{{ 'css/site.css'|url }}">
+</head>
+<body{% if page and page.is_homepage %} class="home"{% endif %} data-countdown-until="{{ config.extra.data_opens|e }}"
+      data-copy="{{ labels['copy']|e }}" data-copied="{{ labels['copied']|e }}" data-selected="{{ labels['selected']|e }}"
+      data-days="{{ labels['days']|e }}" data-hours="{{ labels['hours']|e }}" data-minutes="{{ labels['minutes']|e }}"
+      data-seconds="{{ labels['seconds']|e }}">
+<div class="site">
+  <header class="masthead">
+    <div class="doodle-logo" aria-hidden="true" data-rest-min="5" data-rest-max="10"
+         data-emojis="{% for name in config.extra.logo_animations %}{{ ('logo/' ~ name ~ '.svg')|url }} {% endfor %}">
+      <img src="{{ 'logo/face.svg'|url }}" alt="" width="84" height="112">
+    </div>
+    <div class="titles">
+      <p class="site-name">{{ config.site_name|e }}</p>
+      <p class="site-sub"><i>{{ config.extra.subtitle|e }}</i></p>
+      <p>{{ config.extra.date_line|e }}</p>
+    </div>
+  </header>
+  <hr>
+  <nav aria-label="Pages">
+    <p class="menu">[ {% for item in nav %}{% if not loop.first %} | {% endif %}
+      {%- if page and item.is_page and item.active %}<b aria-current="page">{{ item.title|e }}</b>
+      {%- else %}<a href="{{ item.url|url }}">{{ item.title|e }}</a>{% endif %}{% endfor %} ]</p>
+  </nav>
+  <hr>
+  <main>
+{% block content %}{{ page.content }}{% endblock %}
+  </main>
+  <hr>
+  <footer>
+    <address>{{ config.extra.last_updated|e }}: {{ build_date_utc.strftime('%-d %B %Y') }}. {{ config.copyright|e }}
+      {{ config.extra.source|e }}: <a href="{{ config.repo_url|e }}">{{ config.repo_name|e }}</a>.</address>
+  </footer>
+</div>
+<script src="{{ 'js/site.js'|url }}" defer></script>
+<script src="{{ 'js/logo.js'|url }}" defer></script>
+</body>
+</html>

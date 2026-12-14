@@ -1,0 +1,63 @@
+site_name: "Vibe of Code: the Practical Session"
+site_description: >-
+  The practical session of the workshop "Vibe of Code: Digital Humanities in the Age of LLM Coding", Vienna,
+  Wednesday 16 December 2026: the task, the data, and the tools for the teams.
+site_url: https://glsch.github.io/vibe-of-code-site/
+repo_url: https://github.com/glsch/vibe-of-code-site
+repo_name: glsch/vibe-of-code-site
+edit_uri: ""
+
+# The texts around the pages: under the site's name in the masthead, in the footer, and on the few buttons.
+copyright: The texts under CC BY 4.0. The photo and the figures come from public-domain images.
+extra:
+  subtitle: Digital Humanities in the Age of LLM Coding
+  date_line: Vienna, Wednesday 16 December 2026
+  last_updated: Last updated
+  source: Source
+  not_found: There is no such page. The pages are in the menu above.
+  labels:
+    copy: Copy
+    copied: Copied
+    selected: "Selected: press Ctrl+C"
+    days: days
+    hours: hours
+    minutes: minutes
+    seconds: seconds
+  # When the data page opens and the Data page's countdown ends: Wednesday 16 December 2026, 8:00 in Vienna. The same
+  # time as REVEAL_AT in .github/workflows/publish.yml; the tests check that they agree.
+  data_opens: "2026-12-16T07:00:00Z"
+  # The logo's animations, in theme/logo/: one each time the pointer comes over the logo, otherwise one every 5 to 10
+  # seconds, never the same one twice in a row.
+  logo_animations: [blink, blushing, copying, erased, eye-roll, fly, grinning, ink-blot, nose-stretch, shiver, side-eye,
+                    sneeze, surprised, two-minds, winking-tongue, yawn]
+
+# The menu, in this order. Until the data page opens, docs/data.md holds its countdown; then the README takes its place.
+nav:
+  - Task: index.md
+  - Data: data.md
+  - Starter: starter.md
+  - OpenRouter: openrouter.md
+  - GPU pods: gpu-pod.md
+
+theme:
+  name: null
+  custom_dir: theme
+  locale: en
+  static_templates:
+    - 404.html
+
+plugins: []
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn

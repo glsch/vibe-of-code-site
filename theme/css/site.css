@@ -1,0 +1,154 @@
+/* A department's home page, 1996, on white: one column for an 800 x 600 screen, Times and blue links, grooved
+   rules, a bracketed menu, tables as border="1" drew them, and grey bevelled buttons for the few controls. */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --muted: #505050;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --hover: #cc0000;
+  --face: #c0c0c0;
+  --face-light: #dfdfdf;
+  --hilite: #ffffff;
+  --shade: #808080;
+  --dark: #404040;
+  --rule-light: #d4d4d4;
+  --th: #d8d8d8;
+  --well: #f4f4f4;
+  --led: #000000;
+  --led-ink: #ffffff;
+  --code-comment: #707070;
+  --code-string: #800000;
+  --code-keyword: #000080;
+  --serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --mono: "Courier New", Courier, "Liberation Mono", monospace;
+  --ui: Tahoma, "MS Sans Serif", "Microsoft Sans Serif", Geneva, Verdana, Arial, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+a:hover { color: var(--hover); }
+a:focus-visible, button:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
+
+.site {
+  max-width: 772px;
+  padding-block: 10px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* The masthead: the logo left of the site's name, larger on the Task page. */
+.masthead { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.masthead p { margin: 0; }
+.masthead .site-name { margin: 2px 0; font-size: 30px; font-weight: bold; line-height: 1.15; text-wrap: balance; }
+.site-sub { font-size: 18px; }
+.doodle-logo { position: relative; flex: none; }
+.doodle-logo img { display: block; width: auto; height: 64px; }
+.home .doodle-logo img { height: 112px; }
+.home .masthead .site-name { font-size: 34px; }
+
+hr { height: 0; margin: 12px 0; border: 0; border-top: 1px solid var(--shade); border-bottom: 1px solid var(--rule-light); }
+.menu { margin: 0; text-align: center; }
+
+h1, h2, h3 { font-weight: bold; text-wrap: balance; line-height: 1.2; }
+h1 { margin: 4px 0 10px; font-size: 30px; }
+h2 { clear: both; margin: 22px 0 6px; font-size: 23px; }
+h3 { margin: 16px 0 4px; font-size: 19px; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 10px; padding-left: 28px; }
+li > p { margin-bottom: 6px; }
+img { max-width: 100%; }
+
+p.task { font-size: 20px; line-height: 1.35; }
+
+/* A figure beside the page's opening lines, with its source in small print. */
+figure { float: right; max-width: 40%; margin: 2px 0 12px 18px; }
+figure img { display: block; width: auto; height: 120px; max-width: 100%; object-fit: contain; }
+figure.photo img { height: auto; width: 190px; border: 1px solid var(--shade); }
+figure br { display: none; }
+figure figcaption { max-width: 13rem; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+
+code { font-family: var(--mono); font-size: 0.94em; }
+
+/* Code: a sunken well, and a period button that copies it. */
+.highlight {
+  position: relative;
+  margin: 6px 0 14px;
+  background: var(--well);
+  border: 2px solid;
+  border-color: var(--shade) var(--rule-light) var(--rule-light) var(--shade);
+}
+.highlight pre { margin: 0; padding: 8px 6.5em 8px 10px; overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.4; }
+.highlight code { font-size: inherit; }
+.copy {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 3px 11px;
+  font: 12px var(--ui);
+  color: var(--ink);
+  background: var(--face);
+  border: 0;
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--hilite), inset -2px -2px 0 var(--shade), inset 2px 2px 0 var(--face-light);
+  cursor: pointer;
+}
+.copy:active { box-shadow: inset 1px 1px 0 var(--dark), inset -1px -1px 0 var(--hilite), inset 2px 2px 0 var(--shade), inset -2px -2px 0 var(--face-light); }
+.highlight .c, .highlight .c1, .highlight .ch, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--code-comment); font-style: italic; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .sb, .highlight .sd, .highlight .se, .highlight .si { color: var(--code-string); }
+.highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .kr, .highlight .ow { color: var(--code-keyword); font-weight: bold; }
+
+/* Tables as border="1" drew them; a wide one scrolls inside the page. */
+table {
+  display: block;
+  max-width: 100%;
+  width: max-content;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border-collapse: separate;
+  border-spacing: 2px;
+  border: 1px solid;
+  border-color: var(--rule-light) var(--shade) var(--shade) var(--rule-light);
+}
+th, td { padding: 4px 6px; text-align: left; vertical-align: top; border: 1px solid; border-color: var(--shade) var(--rule-light) var(--rule-light) var(--shade); }
+th { background: var(--th); }
+
+/* The Data page's countdown, in black LED digits. */
+.countdown { clear: both; margin: 18px 0; text-align: center; }
+.countdown p { margin: 0 0 6px; }
+.digits { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 6px; }
+.led {
+  display: inline-block;
+  padding: 1px 6px;
+  font: 22px var(--mono);
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--led-ink);
+  background: var(--led);
+  border: 2px solid;
+  border-color: var(--shade) var(--rule-light) var(--rule-light) var(--shade);
+}
+
+address { font-size: 15px; font-style: italic; }
+
+@media (max-width: 30em) {
+  body { font-size: 16px; }
+  .masthead { gap: 10px; }
+  .masthead .site-name, .home .masthead .site-name { font-size: 24px; }
+  .doodle-logo img { height: 52px; }
+  .home .doodle-logo img { height: 80px; }
+  h1 { font-size: 25px; }
+  h2 { font-size: 20px; }
+  figure img { height: 80px; }
+  figure.photo img { width: 120px; }
+  .highlight pre { font-size: 14px; }
+}

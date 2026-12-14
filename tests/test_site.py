@@ -1,0 +1,69 @@
+import re
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+CONFIG = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
+FIGURE = re.compile(r"<figure[^>]*>(.*?)</figure>", re.DOTALL)
+IMAGE = re.compile(r'!\[([^\]]+)\]\(([^)]+)\)\{ width="\d+" height="\d+" \}')
+
+
+class FiguresTest(unittest.TestCase):
+    def test_every_figure_has_its_image_and_its_size(self):
+        shown = 0
+        for page in sorted(DOCS.glob("*.md")):
+            for figure in FIGURE.findall(page.read_text(encoding="utf-8")):
+                with self.subTest(page=page.name):
+                    image = IMAGE.search(figure)
+                    self.assertIsNotNone(image, "an image with its alt text, width and height")
+                    self.assertTrue((DOCS / image.group(2)).is_file(), image.group(2))
+                    shown += 1
+        self.assertEqual(shown, 3)
+
+    def test_only_the_photo_has_a_caption(self):
+        for page in sorted(DOCS.glob("*.md")):
+            for figure in FIGURE.findall(page.read_text(encoding="utf-8")):
+                with self.subTest(page=page.name):
+                    if ".gif)" in figure:
+                        self.assertNotIn("<figcaption>", figure)
+                    else:
+                        self.assertIn("gallica.bnf.fr", figure)
+
+    def test_every_image_in_the_folder_is_shown(self):
+        pages = "".join(page.read_text(encoding="utf-8") for page in DOCS.glob("*.md"))
+        for image in (DOCS / "assets" / "images").iterdir():
+            with self.subTest(image=image.name):
+                self.assertIn(f"assets/images/{image.name}", pages)
+
+
+class DataPageTest(unittest.TestCase):
+    def test_data_right_after_the_task(self):
+        pages = [next(iter(item.values())) for item in CONFIG["nav"]]
+        self.assertEqual(pages[:2], ["index.md", "data.md"])
+
+    def test_until_it_opens_the_data_page_is_a_countdown(self):
+        page = (DOCS / "data.md").read_text(encoding="utf-8")
+        self.assertIn('<div class="countdown" data-done="', page)
+        self.assertLess(len(page), 600)
+
+    def test_the_countdown_and_the_workflow_agree_on_the_time(self):
+        workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+        reveal_at = re.search(r'REVEAL_AT: "([^"]+)"', workflow).group(1)
+        self.assertEqual(CONFIG["extra"]["data_opens"], reveal_at)
+
+
+class LogoTest(unittest.TestCase):
+    def test_every_animation_is_there_with_its_duration(self):
+        animations = CONFIG["extra"]["logo_animations"]
+        self.assertEqual(len(animations), len(set(animations)))
+        for name in animations:
+            with self.subTest(animation=name):
+                svg = (ROOT / "theme" / "logo" / f"{name}.svg").read_text(encoding="utf-8")
+                self.assertRegex(svg, rf'data-emoji="{name}" data-duration="[\d.]+"')
+
+
+if __name__ == "__main__":
+    unittest.main()
