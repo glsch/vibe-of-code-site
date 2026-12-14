@@ -1,5 +1,5 @@
 <!doctype html>
-{#- Every page: the masthead with the logo, the bracketed menu, the page, and the footer. Its texts are in mkdocs.yml. #}
+{#- Every page: the masthead with the logo, the bracketed menu and the page. Its texts are in mkdocs.yml. #}
 {%- set labels = config.extra.labels %}
 <html lang="{{ config.theme.locale }}">
 <head>
@@ -41,11 +41,6 @@
   <main>
 {% block content %}{{ page.content }}{% endblock %}
   </main>
-  <hr>
-  <footer>
-    <address>{{ config.extra.last_updated|e }}: {{ build_date_utc.strftime('%-d %B %Y') }}. {{ config.copyright|e }}
-      {{ config.extra.source|e }}: <a href="{{ config.repo_url|e }}">{{ config.repo_name|e }}</a>.</address>
-  </footer>
 </div>
 <script src="{{ 'js/site.js'|url }}" defer></script>
 <script src="{{ 'js/logo.js'|url }}" defer></script>

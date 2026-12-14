@@ -3,17 +3,11 @@ site_description: >-
   The practical session of the workshop "Vibe of Code: Digital Humanities in the Age of LLM Coding", Vienna,
   Wednesday 16 December 2026: the task, the data, and the tools for the teams.
 site_url: https://glsch.github.io/vibe-of-code-site/
-repo_url: https://github.com/glsch/vibe-of-code-site
-repo_name: glsch/vibe-of-code-site
-edit_uri: ""
 
-# The texts around the pages: under the site's name in the masthead, in the footer, and on the few buttons.
-copyright: The texts under CC BY 4.0. The photo and the figures come from public-domain images.
+# The texts around the pages: under the site's name in the masthead, and on the few buttons.
 extra:
   subtitle: Digital Humanities in the Age of LLM Coding
   date_line: Vienna, Wednesday 16 December 2026
-  last_updated: Last updated
-  source: Source
   not_found: There is no such page. The pages are in the menu above.
   labels:
     copy: Copy

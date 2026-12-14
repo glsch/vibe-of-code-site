@@ -37,13 +37,11 @@ missing page fails the build.
 | OpenRouter | `docs/openrouter.md` |
 | GPU pods | `docs/gpu-pod.md` |
 | The photo's caption | in `docs/index.md`, beside the photo |
-| The site's name, the lines under it, the menu, the footer, the buttons' words | the top of `mkdocs.yml` |
-
-"Last updated" in the footer is the date of the build.
+| The site's name, the lines under it, the menu, the buttons' words | the top of `mkdocs.yml` |
 
 ## The theme
 
-`theme/main.html` is every page's frame: the masthead with the logo, the bracketed menu, the page and the footer.
+`theme/main.html` is every page's frame: the masthead with the logo, the bracketed menu and the page.
 `theme/css/site.css` is its look. `theme/js/site.js` puts a Copy button on every block of code and runs the Data
 page's countdown. `theme/js/logo.js` brings the logo to life now and then: one of its animations, in `theme/logo/`,
 each time the pointer comes over it, otherwise one every 5 to 10 seconds, never the same one twice in a row, and none
