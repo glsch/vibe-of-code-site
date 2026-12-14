@@ -54,6 +54,21 @@ class DataPageTest(unittest.TestCase):
         reveal_at = re.search(r'REVEAL_AT: "([^"]+)"', workflow).group(1)
         self.assertEqual(CONFIG["extra"]["data_opens"], reveal_at)
 
+    def test_the_workflow_ignores_the_time_only_for_a_rehearsal_or_when_asked_to_publish_now(self):
+        workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+        lines = [line.strip() for line in workflow.splitlines() if "--ignore-time" in line]
+        self.assertEqual(
+            lines,
+            [
+                'if [ "$REHEARSAL" = true ]; then options="--ignore-time --require"; fi',
+                'if [ "$PUBLISH_DATA_NOW" = yes ]; then options="--ignore-time --require"; fi',
+            ],
+        )
+        self.assertIn(
+            "PUBLISH_DATA_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_data_now || '' }}",
+            workflow,
+        )
+
 
 class LogoTest(unittest.TestCase):
     def test_every_animation_is_there_with_its_duration(self):

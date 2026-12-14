@@ -69,6 +69,13 @@ repository or on the site.
   gh workflow run publish.yml --repo glsch/vibe-of-code-site
   ```
 
+- **Now, whatever the time:** a run by hand with `publish_data_now` set to `yes` adds the data page at once. Before
+  `REVEAL_AT`, the next build without it, such as a push's, shows the countdown again.
+
+  ```
+  gh workflow run publish.yml --repo glsch/vibe-of-code-site -f publish_data_now=yes
+  ```
+
 - **Rehearsals** build with the data page whatever the time and publish nothing, and say only whether the site
   builds. With `wait_until`, the run first waits, as on the morning:
 
