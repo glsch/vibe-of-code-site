@@ -71,6 +71,15 @@ class DataPageTest(unittest.TestCase):
             workflow,
         )
 
+    def test_the_pages_ask_for_no_password_to_get_the_data(self):
+        lines = [
+            f"{page.name}: {line.strip()}"
+            for page in sorted(DOCS.glob("*.md"))
+            for line in page.read_text(encoding="utf-8").splitlines()
+            if "password" in line.lower() and "link" in line.lower()
+        ]
+        self.assertEqual(lines, [])
+
 
 class LogoTest(unittest.TestCase):
     def test_every_animation_is_there_with_its_duration(self):

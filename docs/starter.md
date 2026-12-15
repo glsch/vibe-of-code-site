@@ -31,7 +31,7 @@ Get it before the practical session, ideally at home: the download is fairly lar
 shared. You need a shell with `curl`, `unzip` and `shasum` (or `sha256sum`), which macOS and Linux have; on Windows,
 WSL or Git Bash.
 
-1. Copy `.env.example` to `.env`, and fill in the link and the password that the organisers sent:
+1. Copy `.env.example` to `.env`, and fill in the Google Drive link that the organisers sent:
 
     ```
     cp .env.example .env

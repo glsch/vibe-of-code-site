@@ -114,7 +114,7 @@ pod finds it. In your repository, `./fetch.sh` (or `./run.sh`) links it as `data
 ```
 
 If the folder is empty (your team asked for a pod without the data), get it as on your laptop: `cp .env.example
-.env`, the link and its password from the organisers' mail in `.env`, then `./fetch.sh`. It goes into the same
+.env`, the link from the organisers' mail in `.env`, then `./fetch.sh`. It goes into the same
 folder.
 
 ## 5. Seeing your application
@@ -245,7 +245,7 @@ ps -o etimes= -p 1 | awk '{ printf "running for %.1f h: about $%.0f at $2.70/h\n
 | `Connection refused`, or a timeout | the pod was restarted or replaced: ask the organisers for its current line |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | `ssh-keygen -R "[HOST]:PORT"`, then connect again |
 | `git@github.com: Permission denied` | connect with `ssh -A` (or `ForwardAgent yes`), after `ssh-add` on your laptop |
-| `./fetch.sh` says "no link" | copy `.env.example` to `.env` and fill in the link and password from the mail, as on your laptop |
+| `./fetch.sh` says "no link" | copy `.env.example` to `.env` and fill in the link from the mail, as on your laptop |
 | `no kernel image is available` | PyTorch too old for this GPU: 2.7 or newer, CUDA 12.8 or newer |
 | `CUDA out of memory` | `nvidia-smi` for other processes (a teammate's job, an idle notebook), `kill PID`; a smaller batch |
 | `No space left on device` | the 50 GB system disk is full: move caches and environments to `/workspace`; `du -sh /root/.cache` |
