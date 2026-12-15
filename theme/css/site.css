@@ -48,15 +48,13 @@ a:focus-visible, button:focus-visible { outline: 1px dotted var(--ink); outline-
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* The masthead: the logo left of the site's name, larger on the Task page. */
+/* The masthead: the logo left of the site's name, the same on every page. */
 .masthead { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .masthead p { margin: 0; }
-.masthead .site-name { margin: 2px 0; font-size: 30px; font-weight: bold; line-height: 1.15; text-wrap: balance; }
+.masthead .site-name { margin: 2px 0; font-size: 34px; font-weight: bold; line-height: 1.15; text-wrap: balance; }
 .site-sub { font-size: 18px; }
 .doodle-logo { position: relative; flex: none; }
-.doodle-logo svg { display: block; width: auto; height: 64px; aspect-ratio: 843.48 / 1125.36; overflow: visible; }
-.home .doodle-logo svg { height: 112px; }
-.home .masthead .site-name { font-size: 34px; }
+.doodle-logo svg { display: block; width: auto; height: 112px; aspect-ratio: 843.48 / 1125.36; overflow: visible; }
 
 hr { height: 0; margin: 12px 0; border: 0; border-top: 1px solid var(--shade); border-bottom: 1px solid var(--rule-light); }
 .menu { margin: 0; text-align: center; }
@@ -142,9 +140,8 @@ th { background: var(--th); }
 @media (max-width: 30em) {
   body { font-size: 16px; }
   .masthead { gap: 10px; }
-  .masthead .site-name, .home .masthead .site-name { font-size: 24px; }
-  .doodle-logo svg { height: 52px; }
-  .home .doodle-logo svg { height: 80px; }
+  .masthead .site-name { font-size: 24px; }
+  .doodle-logo svg { height: 80px; }
   h1 { font-size: 25px; }
   h2 { font-size: 20px; }
   figure img { height: 80px; }

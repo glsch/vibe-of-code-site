@@ -96,6 +96,13 @@ class LogoTest(unittest.TestCase):
         self.assertNotIn("<img", template)
         self.assertTrue((LOGO / "face.svg").read_text(encoding="utf-8").startswith("<svg "))
 
+    def test_the_masthead_is_the_same_on_every_page(self):
+        template = (ROOT / "theme" / "main.html").read_text(encoding="utf-8")
+        body = re.search(r"<body[^>]*>", template).group(0)
+        masthead = re.search(r'<header class="masthead">.*?</header>', template, re.DOTALL).group(0)
+        self.assertNotIn("page", body + masthead)
+        self.assertNotIn(".home", (ROOT / "theme" / "css" / "site.css").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

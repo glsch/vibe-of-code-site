@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="{{ 'logo/apple-touch-icon.png'|url }}">
 <link rel="stylesheet" href="{{ 'css/site.css'|url }}">
 </head>
-<body{% if page and page.is_homepage %} class="home"{% endif %} data-countdown-until="{{ config.extra.data_opens|e }}"
+<body data-countdown-until="{{ config.extra.data_opens|e }}"
       data-copy="{{ labels['copy']|e }}" data-copied="{{ labels['copied']|e }}" data-selected="{{ labels['selected']|e }}"
       data-days="{{ labels['days']|e }}" data-hours="{{ labels['hours']|e }}" data-minutes="{{ labels['minutes']|e }}"
       data-seconds="{{ labels['seconds']|e }}">
