@@ -9,13 +9,13 @@ The practical session of the workshop "Vibe of Code: Digital Humanities in the A
 
 The presentations at the workshop highlighted two major topics:
 
-  1. vibe coding *vs.* the quality and maintainability of the research tools it produces;
+  1. AI-assisted coding *vs.* the quality and maintainability of the research tools it produces;
   2. reproducibility and verifiability in scholarly infrastructures built or powered by AI.
 
 Both issues kept reappearing in many of the talks, and two keynote lectures focused on them specifically: Martin Roček's "Prompted, Not Designed! The App Nobody Can Maintain?" on
 maintainability, and David Wrisley's "Verifiable? Reproducible? Humanistic?" on verifiability and reproducibility.
 
-The practical session echoes these themes and subjects vanilla vibe coding to a stress test by modeling situations that are common
+The practical session echoes these themes and subjects vanilla coding with AI to a stress test by modeling situations that are common
 to development of scholarly digital tools.
 
 ## Task
@@ -28,7 +28,7 @@ to development of scholarly digital tools.
 **A package of data and a strict time limit.** Both teams get the same package of data and a few hours to solve the task formulated above. Teams work
 in repositories created from the template available in the [starter](starter.md). The link to get the data will be shared shortly before the workshop.
 
-**Project swap.** The teams *swap* projects and have to implement something new and usable in the other team's application. The teams should therefore design their applications to stay
+**Project swap.** Having built their apps, the teams *swap* projects and have to implement something new and usable in the other team's application. The teams should therefore design their applications to stay
   reasonably open to future needs, as in the case of real academic use, where many scientific apps struggle to do so. Each team will have only a short time to implement a new feature and adapt to new
   conditions, with only the other team's code available, and possibly its development documentation, if any.
 
