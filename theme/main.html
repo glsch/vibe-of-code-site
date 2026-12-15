@@ -23,7 +23,7 @@
   <header class="masthead">
     <div class="doodle-logo" aria-hidden="true" data-rest-min="5" data-rest-max="10"
          data-emojis="{% for name in config.extra.logo_animations %}{{ ('logo/' ~ name ~ '.svg')|url }} {% endfor %}">
-      <img src="{{ 'logo/face.svg'|url }}" alt="" width="84" height="112">
+      {% include "logo/face.svg" %}
     </div>
     <div class="titles">
       <p class="site-name">{{ config.site_name|e }}</p>

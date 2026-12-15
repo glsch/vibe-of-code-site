@@ -9,6 +9,8 @@ DOCS = ROOT / "docs"
 CONFIG = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
 FIGURE = re.compile(r"<figure[^>]*>(.*?)</figure>", re.DOTALL)
 IMAGE = re.compile(r'!\[([^\]]+)\]\(([^)]+)\)\{ width="\d+" height="\d+" \}')
+LOGO = ROOT / "theme" / "logo"
+PATH = re.compile(r'<path[^>]* d="([^"]+)"')
 
 
 class FiguresTest(unittest.TestCase):
@@ -76,8 +78,23 @@ class LogoTest(unittest.TestCase):
         self.assertEqual(len(animations), len(set(animations)))
         for name in animations:
             with self.subTest(animation=name):
-                svg = (ROOT / "theme" / "logo" / f"{name}.svg").read_text(encoding="utf-8")
+                svg = (LOGO / f"{name}.svg").read_text(encoding="utf-8")
                 self.assertRegex(svg, rf'data-emoji="{name}" data-duration="[\d.]+"')
+
+    def test_every_animation_starts_and_ends_on_the_logo(self):
+        face = PATH.findall((LOGO / "face.svg").read_text(encoding="utf-8"))
+        self.assertTrue(face)
+        for name in CONFIG["extra"]["logo_animations"]:
+            with self.subTest(animation=name):
+                svg = (LOGO / f"{name}.svg").read_text(encoding="utf-8")
+                rest = re.search(rf'<g id="{name}-rest">(.*?)</g>', svg, re.DOTALL).group(1)
+                self.assertEqual(PATH.findall(rest), face)
+
+    def test_the_logo_is_drawn_inline_as_its_animations_are(self):
+        template = (ROOT / "theme" / "main.html").read_text(encoding="utf-8")
+        self.assertIn('{% include "logo/face.svg" %}', template)
+        self.assertNotIn("<img", template)
+        self.assertTrue((LOGO / "face.svg").read_text(encoding="utf-8").startswith("<svg "))
 
 
 if __name__ == "__main__":

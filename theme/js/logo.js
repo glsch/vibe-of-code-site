@@ -1,7 +1,9 @@
 /* The logo comes alive now and then: one of its animations each time the pointer comes over it, otherwise one after a
    random rest (data-rest-min to data-rest-max seconds), never the same one twice in a row. Each animation starts and
-   ends on the logo, is laid over it while it plays, and is fetched only when it first plays. It stays still for
-   visitors whose system asks for less motion, and while the tab is hidden. Adapted from the logo's emoji-player.js. */
+   ends on the logo, is laid over it while it plays, and is fetched only when it first plays. The logo is drawn inline
+   in the page, as the animations are, so that the browser puts both on the same pixels: an <img> lands a pixel apart
+   at some zooms, and the face jumps when an animation starts or ends. It stays still for visitors whose system asks
+   for less motion, and while the tab is hidden. Adapted from the logo's emoji-player.js. */
 (function () {
   "use strict";
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
@@ -18,7 +20,7 @@
 
   function Logo(el) {
     this.el = el;
-    this.img = el.querySelector("img");
+    this.face = el.querySelector("svg");
     this.urls = (el.dataset.emojis || "").split(/\s+/).filter(Boolean);
     this.min = parseFloat(el.dataset.restMin) || 5;
     this.max = Math.max(this.min, parseFloat(el.dataset.restMax) || 10);
@@ -27,7 +29,7 @@
     this.playing = false;
     this.svg = null;
     this.timer = null;
-    if (!this.img || !this.urls.length) return;
+    if (!this.face || !this.urls.length) return;
     var self = this;
     el.addEventListener("mouseenter", function () { if (!reduce.matches) self.play(); });
     this.schedule();
@@ -70,16 +72,15 @@
     var box = document.createElement("div");
     box.innerHTML = uniquify(text.slice(start));
     var svg = box.querySelector("svg");
-    var img = this.img;
     var self = this;
     svg.setAttribute("aria-hidden", "true");
-    svg.style.cssText = "position:absolute;display:block;overflow:visible;pointer-events:none;left:" + img.offsetLeft +
-      "px;top:" + img.offsetTop + "px;width:" + img.offsetWidth + "px;height:" + img.offsetHeight + "px";
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;" +
+      "pointer-events:none";
     this.el.appendChild(svg);
     this.svg = svg;
     svg.pauseAnimations();
     svg.setCurrentTime(0);
-    img.style.visibility = "hidden";
+    this.face.style.visibility = "hidden";
     svg.unpauseAnimations();
     setTimeout(function () { self.rest(); }, duration * 1000 + 80);
   };
@@ -89,7 +90,7 @@
       this.svg.remove();
       this.svg = null;
     }
-    this.img.style.visibility = "";
+    this.face.style.visibility = "";
     this.playing = false;
     this.schedule();
   };

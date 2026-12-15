@@ -45,7 +45,9 @@ missing page fails the build.
 `theme/css/site.css` is its look. `theme/js/site.js` puts a Copy button on every block of code and runs the Data
 page's countdown. `theme/js/logo.js` brings the logo to life now and then: one of its animations, in `theme/logo/`,
 each time the pointer comes over it, otherwise one every 5 to 10 seconds, never the same one twice in a row, and none
-for visitors whose system asks for less motion. `mkdocs.yml` lists the animations it chooses from.
+for visitors whose system asks for less motion. `mkdocs.yml` lists the animations it chooses from. The logo itself,
+`theme/logo/face.svg`, is written into every page rather than shown as an image: the browser then draws it as it
+draws the animations, which start and end on exactly its pixels.
 
 ## The data page
 
