@@ -34,8 +34,9 @@ log = logging.getLogger("data_page")
 ROOT = Path(__file__).resolve().parent.parent
 COPIED = ("docs", "theme")
 NOTE = (
-    "The README that comes with the data, in your project's `data` folder. Every team has the same data: how to "
-    "get it is on the [starter's page](starter.md)."
+    "The README that comes with the data, in your project's `data` folder. Every team has the same data. It now "
+    "comes from Google Drive, without a password, as the [starter's page](starter.md) explains: what the README "
+    "says about getting it from SURFdrive no longer applies."
 )
 
 LIST_ITEM = re.compile(r"^( *)([-*+]|\d+[.)]) ")

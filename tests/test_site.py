@@ -71,6 +71,10 @@ class DataPageTest(unittest.TestCase):
             workflow,
         )
 
+    def test_the_workflow_runs_only_on_a_push_or_by_hand(self):
+        workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+        self.assertNotIn("schedule:", workflow)
+
     def test_the_pages_ask_for_no_password_to_get_the_data(self):
         lines = [
             f"{page.name}: {line.strip()}"
