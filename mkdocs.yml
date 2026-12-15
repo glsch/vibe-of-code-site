@@ -17,10 +17,9 @@ extra:
     hours: hours
     minutes: minutes
     seconds: seconds
-  # When the data page opens and the Data page's countdown ends: a time already past, since the mail with the data's
-  # link went out on 15 December 2026. The same time as REVEAL_AT in .github/workflows/publish.yml; the tests check
-  # that they agree.
-  data_opens: "2026-12-15T00:00:00Z"
+  # When the data page opens and the Data page's countdown ends: Wednesday 16 December 2026, 8:00 in Vienna. The same
+  # time as REVEAL_AT in .github/workflows/publish.yml; the tests check that they agree.
+  data_opens: "2026-12-16T07:00:00Z"
   # The logo's animations, in theme/logo/: one each time the pointer comes over the logo, otherwise one every 5 to 10
   # seconds, never the same one twice in a row.
   logo_animations: [blink, blushing, copying, erased, eye-roll, fly, grinning, ink-blot, nose-stretch, shiver, side-eye,

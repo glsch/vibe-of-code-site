@@ -1,5 +1,5 @@
-# Builds the site and publishes it on GitHub Pages: on every push to main, and by hand (the Actions tab, or
-# `gh workflow run publish.yml`).
+# Builds the site and publishes it on GitHub Pages: on every push to main, by hand (the Actions tab, or
+# `gh workflow run publish.yml`), and on the morning of the session, when the data page opens.
 name: Publish the site
 
 on:
@@ -12,15 +12,25 @@ on:
         description: "Rehearsal: build with the data page whatever the time, say only whether it builds, publish nothing"
         type: boolean
         default: false
+      wait_until:
+        description: "Wait until this time before building, e.g. 2026-12-15T18:30:00Z (UTC)"
+        type: string
+        default: ""
       publish_data_now:
         description: "Type yes to publish the data page now, whatever the time"
         type: string
         default: ""
+  schedule:
+    # 16 December, before the data page opens. GitHub may start a scheduled run late, or skip it, so there are three;
+    # each waits until REVEAL_AT.
+    - cron: "20 6 16 12 *"
+    - cron: "40 6 16 12 *"
+    - cron: "55 6 16 12 *"
 
 env:
-  # When the data page opens: a time already past, so that every build has it, since the mail with the data's link
-  # went out on 15 December 2026. The same time as data_opens in mkdocs.yml; the tests check that they agree.
-  REVEAL_AT: "2026-12-15T00:00:00Z"
+  # When the data page opens: Wednesday 16 December 2026, 8:00 in Vienna. The same time as data_opens in mkdocs.yml,
+  # where the Data page's countdown ends; the tests check that they agree.
+  REVEAL_AT: "2026-12-16T07:00:00Z"
 
 permissions:
   contents: read
@@ -38,18 +48,28 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
 
-      # The README comes from the repository's secret DATA_README, never on a pull request. From REVEAL_AT, which is
-      # past, every build puts it on the Data page. A rehearsal, or a run by hand with publish_data_now set to yes,
-      # fails if it can't.
+      - name: Wait for the data page to open
+        if: github.event_name == 'schedule' || inputs.wait_until
+        env:
+          WAIT_UNTIL: ${{ inputs.wait_until || env.REVEAL_AT }}
+        run: |
+          left=$(( $(date -u -d "$WAIT_UNTIL" +%s) - $(date -u +%s) ))
+          if [ "$left" -gt 0 ]; then echo "waiting $left s, until $WAIT_UNTIL"; sleep "$left"; fi
+
+      # The README comes from the repository's secret DATA_README, never on a pull request. Before REVEAL_AT the
+      # script leaves it out and the Data page shows its countdown, unless this is a rehearsal, which publishes nothing,
+      # or a run by hand with publish_data_now set to yes, which publishes it at once.
       - name: Prepare the site, with the data page once it opens
         env:
           DATA_README: ${{ github.event_name != 'pull_request' && secrets.DATA_README || '' }}
           REHEARSAL: ${{ inputs.rehearsal && 'true' || 'false' }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           PUBLISH_DATA_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_data_now || '' }}
         run: |
           options=""
           if [ "$REHEARSAL" = true ]; then options="--ignore-time --require"; fi
           if [ "$PUBLISH_DATA_NOW" = yes ]; then options="--ignore-time --require"; fi
+          if [ "$SCHEDULED" = true ]; then options="--require"; fi
           python scripts/data_page.py --out build --reveal-at "$REVEAL_AT" $options
 
       - name: Build

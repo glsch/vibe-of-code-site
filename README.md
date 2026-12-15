@@ -51,34 +51,37 @@ draws the animations, which start and end on exactly its pixels.
 
 ## The data page
 
-The Data page shows the README that comes with the data. It went online with the mail that gave the teams the
-data's link, on 15 December 2026. Before then, it showed a countdown, `docs/data.md`, and the README was nowhere in
-this repository or on the site.
+Until the data page opens, at 8:00 in Vienna on Wednesday 16 December 2026, the Data page shows a countdown,
+`docs/data.md`. From then on, it shows the README that comes with the data. Before then, the README is nowhere in this
+repository or on the site.
 
 - **The data's README** is a secret of the repository, `DATA_README`, gzipped and in base64. GitHub keeps it
   encrypted and passes it only to the workflow's runs, never to a pull request's.
 - **`scripts/data_page.py`** copies the site into `build/` and, from the time `data_opens` in `mkdocs.yml` says on,
-  puts the README there in place of the countdown. That time, the same as `REVEAL_AT` in the workflow, is past, so
-  every build has the data page. The README must match `data_readme.sha256`; the script prints its size and whether
-  it matches, never its text.
-- **Every run** of the workflow, on a push to `main` or by hand, publishes the site with the data page. GitHub Pages
-  lets pages be cached for up to ten minutes. By hand:
+  puts the README there in place of the countdown. The README must match `data_readme.sha256`; the script prints its
+  size and whether it matches, never its text.
+- **The workflow** runs three times on the morning of 16 December, from 7:20 in Vienna, since GitHub may start a
+  scheduled run late or skip it. Each run waits until `REVEAL_AT`, the same time as `data_opens`, then builds and
+  publishes. GitHub Pages lets pages be cached for up to ten minutes.
+- **By hand,** the same at any time, which adds the data page only once `REVEAL_AT` has passed:
 
   ```
   gh workflow run publish.yml --repo glsch/vibe-of-code-site
   ```
 
-  With `publish_data_now` set to `yes`, a run that can't add the data page fails instead of publishing the site
-  without it:
+- **Now, whatever the time:** a run by hand with `publish_data_now` set to `yes` adds the data page at once. Before
+  `REVEAL_AT`, the next build without it, such as a push's, shows the countdown again.
 
   ```
   gh workflow run publish.yml --repo glsch/vibe-of-code-site -f publish_data_now=yes
   ```
 
-- **Rehearsals** build with the data page and publish nothing, and say only whether the site builds:
+- **Rehearsals** build with the data page whatever the time and publish nothing, and say only whether the site
+  builds. With `wait_until`, the run first waits, as on the morning:
 
   ```
   gh workflow run publish.yml --repo glsch/vibe-of-code-site -f rehearsal=true
+  gh workflow run publish.yml --repo glsch/vibe-of-code-site -f rehearsal=true -f wait_until=2026-12-15T18:30:00Z
   ```
 
 - **The secret,** set or replaced from the README, which `gh` reads from the pipe:
@@ -92,8 +95,8 @@ this repository or on the site.
 ## Publishing
 
 `.github/workflows/publish.yml` runs the tests, builds the site with `--strict` and publishes it on GitHub Pages on
-every push to `main` and by hand; on a pull request, it only builds. In the repository's settings, Pages takes its
-source from "GitHub Actions".
+every push to `main`, by hand, and on the morning of the session; on a pull request, it only builds. In the
+repository's settings, Pages takes its source from "GitHub Actions".
 
 ## Licence
 
